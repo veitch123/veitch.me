@@ -311,3 +311,19 @@ h4 { font-family: var(--font-bold); font-weight: 700; font-size: 15px; line-heig
 .vm-page { max-width: 700px; }
 .vm-page h2 { margin-bottom: 8px; }
 .vm-page h3 { margin-top: 1.6em; }
+
+/* Single product card; card with separate product and buy links */
+.vm-products__grid--one { grid-template-columns: minmax(0, 300px); }
+.vm-card > a:not(.vm-btn) { display: block; text-decoration: none; color: inherit; }
+
+/* Customer remediation portal */
+.vm-portal { max-width: 520px; margin-top: 24px; display: grid; gap: 20px; }
+.vm-portal__field { display: grid; gap: 8px; border: 0; padding: 0; margin: 0; min-width: 0; }
+.vm-portal__field > span, .vm-portal__field > legend { font-family: var(--font-bold); padding: 0; margin-bottom: 8px; }
+.vm-portal__field > span { margin-bottom: 0; }
+.vm-portal__field .vm-input { width: 100%; }
+.vm-portal__choice { display: flex; align-items: center; gap: 10px; font-weight: 400; }
+.vm-portal__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.vm-portal .vm-btn { justify-self: start; }
+.vm-portal__status { min-height: 1.5em; font-weight: 400; }
+.vm-portal__status[data-state="error"] { color: #B3261E; }
