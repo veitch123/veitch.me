@@ -1,6 +1,6 @@
-// Mailing-list popup: sends the address to a Google Apps Script web app, which saves it
-// and adds it to the Emporium's Shopify customer list as a newsletter subscriber.
-// If the script's address is not set, the button stays a plain link to the Emporium.
+// Mailing-list popup: sends the address to a small Cloudflare relay, which adds it to the
+// Emporium's Shopify customer list as a newsletter subscriber.
+// If the relay's address is not set, the button stays a plain link to the Emporium.
 (function () {
   var opener = document.getElementById('newsletter-open');
   var dialog = document.getElementById('newsletter-dialog');

@@ -98,15 +98,15 @@
           <div class="vm-newsletter__text">
             <p>You’re going to want to subscribe to this. Pop in your email address and I’ll basically email you whenever I have things on. You’ll get bored after a few months and unsubscribe but I’ll know you’ve unsubscribed and it’ll be like a dagger to my heart. Worth noting that it’s going to email you to check that you want to receive the email and then you have to click that link otherwise you’ll never receive an email from me and it’ll be like I ghosted you or something.</p>
           </div>
-          <!-- Opens the sign-up popup (assets/newsletter.js), which sends the address to the Google
-               script, which adds it to the Emporium's Shopify list. Without JavaScript, or until the
-               script's address is set, the button goes to the Emporium's own sign-up box instead. -->
+          <!-- Opens the sign-up popup (assets/newsletter.js), which sends the address to the Cloudflare
+               relay, which adds it to the Emporium's Shopify list. Without JavaScript, or if the
+               relay's address is not set, the button goes to the Emporium's own sign-up box instead. -->
           <div class="vm-btn-row"><a class="vm-btn" id="newsletter-open" href="https://weneedtotalkabouttheducks.com/#newsletter-template--33682111922507__newsletter">IMSOEXCITED SIGN ME UP</a></div>
           <p class="vm-newsletter__note">You’ll almost certainly regret this.</p>
         </div>
       </div>
     </section>
-    <dialog class="vm-dialog" id="newsletter-dialog" data-endpoint="" aria-labelledby="newsletter-title">
+    <dialog class="vm-dialog" id="newsletter-dialog" data-endpoint="https://veitch-newsletter.james-veitch.workers.dev" aria-labelledby="newsletter-title">
       <form class="vm-dialog__form" id="newsletter-form" novalidate>
         <h2 id="newsletter-title">The Mailing List</h2>
         <input type="hidden" name="action" value="newsletter">
