@@ -327,3 +327,22 @@ h4 { font-family: var(--font-bold); font-weight: 700; font-size: 15px; line-heig
 .vm-portal .vm-btn { justify-self: start; }
 .vm-portal__status { min-height: 1.5em; font-weight: 400; }
 .vm-portal__status[data-state="error"] { color: #B3261E; }
+
+/* Mailing-list popup */
+.vm-dialog {
+  width: min(440px, calc(100vw - 32px));
+  margin: auto;
+  padding: 28px 24px 24px;
+  border: 2px solid var(--navy);
+  border-radius: 14px;
+  background: var(--cream);
+  color: var(--navy);
+}
+.vm-dialog::backdrop { background: rgba(17, 31, 69, 0.6); }
+.vm-dialog h2 { text-align: center; }
+.vm-dialog .vm-input { margin-top: 18px; }
+.vm-dialog__actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 14px; }
+.vm-dialog__status { min-height: 1.4em; margin-top: 12px; text-align: center; font-weight: 700; }
+.vm-dialog__status[data-state="error"] { color: #B3261E; }
+.vm-dialog__form.is-done .vm-input,
+.vm-dialog__form.is-done button[type="submit"] { display: none; }

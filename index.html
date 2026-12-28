@@ -98,19 +98,29 @@
           <div class="vm-newsletter__text">
             <p>You’re going to want to subscribe to this. Pop in your email address and I’ll basically email you whenever I have things on. You’ll get bored after a few months and unsubscribe but I’ll know you’ve unsubscribed and it’ll be like a dagger to my heart. Worth noting that it’s going to email you to check that you want to receive the email and then you have to click that link otherwise you’ll never receive an email from me and it’ll be like I ghosted you or something.</p>
           </div>
-          <!-- Sends sign-ups to the Emporium's Shopify customer list (tag: newsletter). -->
-          <form class="vm-newsletter__form" method="post" action="https://weneedtotalkabouttheducks.com/contact#contact_form" accept-charset="UTF-8">
-            <input type="hidden" name="form_type" value="customer">
-            <input type="hidden" name="utf8" value="✓">
-            <input type="hidden" name="contact[tags]" value="newsletter, veitch.me">
-            <label class="vm-visually-hidden" for="nl-email">Email address</label>
-            <input class="vm-input" id="nl-email" type="email" name="contact[email]" placeholder="Email Address" autocomplete="email" required>
-            <button class="vm-btn" type="submit">IMSOEXCITED SIGN ME UP</button>
-          </form>
+          <!-- Opens the sign-up popup (assets/newsletter.js), which sends the address to the Google
+               script, which adds it to the Emporium's Shopify list. Without JavaScript, or until the
+               script's address is set, the button goes to the Emporium's own sign-up box instead. -->
+          <div class="vm-btn-row"><a class="vm-btn" id="newsletter-open" href="https://weneedtotalkabouttheducks.com/#newsletter-template--33682111922507__newsletter">IMSOEXCITED SIGN ME UP</a></div>
           <p class="vm-newsletter__note">You’ll almost certainly regret this.</p>
         </div>
       </div>
     </section>
+    <dialog class="vm-dialog" id="newsletter-dialog" data-endpoint="" aria-labelledby="newsletter-title">
+      <form class="vm-dialog__form" id="newsletter-form" novalidate>
+        <h2 id="newsletter-title">The Mailing List</h2>
+        <input type="hidden" name="action" value="newsletter">
+        <label class="vm-portal__hp" aria-hidden="true">Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        <label class="vm-visually-hidden" for="newsletter-email">Email address</label>
+        <input class="vm-input" id="newsletter-email" type="email" name="email" placeholder="Email Address" autocomplete="email" required>
+        <div class="vm-dialog__actions">
+          <button class="vm-btn" type="submit">SIGN ME UP</button>
+          <button class="vm-btn vm-btn--outline" type="button" id="newsletter-close">CLOSE</button>
+        </div>
+        <p class="vm-dialog__status" id="newsletter-status" role="status" aria-live="polite"></p>
+      </form>
+    </dialog>
+    <script src="assets/newsletter.js" defer></script>
   </main>
 
   <footer class="vm-footer">
